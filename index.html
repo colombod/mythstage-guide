@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run a Mythstage tabletop session, connect Voice to Stage over OSC, prepare props in Workshop and use MCP to watch or photograph a scene.">
+<meta name="referrer" content="no-referrer">
+<title>Mythstage · Field guide</title>
+<style>
+:root{color-scheme:dark;--night:#0c161b;--line:#304049;--pale:#f8f1dc;--gold:#e6be83;--body:#c4d0d3;--sea:#84d3c3}
+*{box-sizing:border-box}body{background:var(--night);color:var(--body);font:17px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+a{color:var(--sea);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,footer{border-bottom:1px solid var(--line)}.wrap{max-width:1160px;width:90%;margin:auto}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:19px 0;gap:12px}
+.brand{color:var(--pale);font:22px Georgia,serif;text-decoration:none;letter-spacing:1px}
+.brand span{color:var(--gold);padding-right:10px}.tag,nav b,.num,dt,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6%;align-items:start}
+nav{position:sticky;top:32px;padding-top:55px;font-size:15px}nav div{padding:12px 0 24px}
+nav a{display:block;padding:7px 0;color:var(--body);text-decoration:none}nav a:hover{color:var(--gold);text-decoration:underline}
+main{min-width:0;max-width:810px}section{padding:45px 0 38px;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+h1,h2,h3{color:var(--pale);font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:12px 0 22px}
+h1{font-size:clamp(45px,5.5vw,76px);letter-spacing:-2.3px}h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1px}h3{font-size:26px;margin:30px 0 12px}
+.hero{position:relative;isolation:isolate;padding:58px 0 33px}.hero p{max-width:580px;font-size:19px;margin-bottom:0}
+svg{position:absolute;right:-1%;width:36%;top:6%;z-index:-1;opacity:.83}
+strong{color:#eceee9;font-weight:600}p{margin:12px 0 18px}ul,ol{padding-left:23px}li{margin:9px 0}li::marker{color:var(--gold)}
+blockquote{font:italic 24px/1.5 Georgia,serif;color:var(--pale);margin:24px 0;padding:0 0 0 20px;border-left:2px solid var(--gold)}
+code,kbd,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em}code{color:var(--sea);overflow-wrap:anywhere}
+kbd{border:1px solid #52636b;color:var(--pale);border-radius:4px;padding:2px 6px}
+pre{padding:17px 21px;background:#111f26;border:1px solid #304651;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;color:#bde7de}
+aside{border-left:2px solid var(--sea);padding:1px 18px;background:#122228;margin:22px 0;font-size:16px}
+dl{margin:18px 0}dt{margin:18px 0 4px}dd{margin:0 0 16px}dt code{letter-spacing:0;text-transform:none;font-size:15px}
+details{border-top:1px solid var(--line);padding:16px 0}summary{color:var(--pale);font-weight:600;cursor:pointer}
+footer{font-size:14px;padding-bottom:20px}
+@media(max-width:880px){.layout{display:block}nav{position:static;padding:14px 0 12px;border-bottom:1px solid var(--line)}nav div{display:inline;padding:0}nav a{display:inline-block;margin:1px 18px 1px 0;padding:3px 0}nav b{display:none}section,.hero{padding:32px 0}svg{width:31%;opacity:.54}.hero p{font-size:17px}body{font-size:16px}}
+@media(max-width:540px){svg{opacity:.25;width:43%}.tag{font-size:10px}h1{letter-spacing:-1.6px}pre{font-size:13px;padding:13px}blockquote{font-size:21px}nav a{font-size:14px}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap"><a class="brand" href="#top"><span aria-hidden="true">✧</span>Mythstage</a><span class="tag">Field guide · macOS</span></div></header>
+<div class="wrap layout">
+<nav aria-label="Guide">
+<b>At the table</b>
+<div><a href="#start">Your first scene</a><a href="#director">Director</a><a href="#stage">Stage &amp; Voice</a><a href="#workshop">Workshop</a></div>
+<b>Connections</b>
+<div><a href="#network">Two machines</a><a href="#osc">OSC control</a><a href="#mcp">MCP tools</a><a href="#camera">Camera &amp; pictures</a><a href="#events">Skills &amp; events</a></div>
+<b>Reference</b>
+<div><a href="#help">Troubleshooting</a></div>
+</nav>
+<main>
+<section class="hero">
+<svg viewBox="0 0 300 300" fill="none" stroke="#c9a774" aria-hidden="true">
+<g transform="translate(150 150) rotate(-24)">
+<circle r="135" opacity=".42"/><circle r="127" stroke-width="5" stroke-dasharray="1 8.975" opacity=".6"/><circle r="114" opacity=".75"/>
+<ellipse rx="134" ry="47"/><ellipse rx="47" ry="134" opacity=".75"/><path d="M-144 0H144M0 -144V144" opacity=".7"/>
+<circle r="63" stroke="#84d3c3"/><ellipse rx="63" ry="20" stroke="#84d3c3" transform="rotate(68)"/>
+<path fill="#e6be83" d="M0-26 4-4 21 0 4 4 0 26-4 4-21 0-4-4Z"/>
+<circle cx="86" cy="36" r="6" fill="#e6be83"/><circle cx="-42" cy="60" r="3" fill="#84d3c3"/>
+</g></svg>
+<span class="num">Operator’s manual</span>
+<h1>From narration<br>to a live scene</h1>
+<p>Speak as the dungeon master. Director interprets your words, Stage renders the scene for the table, and Workshop prepares the characters and props you want to use.</p>
+</section>
+<section id="start">
+<span class="num">01 &nbsp; Quick start</span><h2>Your first scene</h2>
+<p>These instructions assume an installed Mythstage workspace on a Mac. Run commands from its top-level folder. This guide contains no software downloads or asset packs.</p>
+<ol>
+<li>Start <strong>oMLX</strong> with the model selected in Director. Check the microphone permission for the app you launch from. Use headphones to keep the room audio out of the mic.</li>
+<li>Open <strong>Director.command</strong> and choose <strong>Narrate a journey · mic</strong>. Alternatively, run the command below. The combined launcher starts the renderer and picks a free loopback port.</li>
+</ol>
+<pre>./Live.command --journey --mic</pre>
+<p>Wait for <strong>Listening</strong>. With the observatory installed, try three separate phrases. Pause briefly after each one.</p>
+<blockquote>“We enter an observatory. A blue globe hangs above the desk.”<br>“The globe turns amber.”<br>“We move closer to the globe.”</blockquote>
+<p>Check the actual object, its colour and the camera in turn. A description of a distant location can leave the party where it is. Say that the party enters the new location when you intend to travel.</p>
+</section>
+<section id="director">
+<span class="num">02 &nbsp; Direction</span><h2>Director</h2>
+<p>Director listens to speech, asks local oMLX what changes and checks the proposed scene against the installed controls. Timed OSC bundles carry the resulting performance to Stage.</p>
+<p>For a rehearsal from audio, supply a local WAV file. The listener receives audio as playback advances. The example path is a placeholder for your file.</p>
+<pre>./Live.command --journey --audio "/path/to/narration.wav" --once</pre>
+<p>Use <kbd>I</kbd> to inspect the current inventory. <kbd>D</kbd> shows recent captions, decisions and timings. Page with <kbd>←</kbd> and <kbd>→</kbd>. <kbd>H</kbd> hides the overlay for players. <kbd>Esc</kbd> closes the player.</p>
+<p>The decision panel can reveal DM information. Keep it off the shared display during play. Microphone recording is disabled. The last 120 captions stay in memory for the current take.</p>
+</section>
+<section id="stage">
+<span class="num">03 &nbsp; Separate processes</span><h2>Stage &amp; Voice</h2>
+<p>Use separate processes when the display should stay open after the narrator disconnects. Start each command in its own terminal. Choose one director per Stage.</p>
+<h3>1. Start the player</h3>
+<pre>./Stage.command --bind 127.0.0.1 --port 9010</pre>
+<p>Stage needs Python 3, Godot 4.8 and installed packs. Wait for <code>READY</code> and the location count. Stage opens no microphone. Add <code>--headless</code> for state and discovery tests only. Pictures and visual timing need the graphical renderer.</p>
+<h3>2. Connect the narrator</h3>
+<pre>./Voice.command --host 127.0.0.1 --port 9010</pre>
+<p>Voice uses the Mac’s default microphone, FFmpeg, the Director Python environment, local Whisper weights and oMLX. Select the recognizer with <code>--whisper base</code> or <code>--whisper small</code>. Starting Voice begins a <strong>new take</strong> and resets the existing Journey. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in Voice to disconnect. The independent Stage remains open.</p>
+</section>
+<section id="workshop">
+<span class="num">04 &nbsp; Preparation</span><h2>Workshop</h2>
+<p>Open <strong>Workshop.command</strong> to work with characters. On a fresh machine with no existing character library, run <code>./Workshop.command --new-library</code> once. A character study needs review, fitting and a working controller before it can perform.</p>
+<h3>Prepare a reusable prop</h3>
+<pre>./Workshop.command --assets</pre>
+<ol>
+<li>Paste a description and choose <strong>Find props with oMLX</strong>, or write a brief for one object. Compare the suggestion with the original passage.</li>
+<li>Import a self-contained static GLB, or supply a brief or reference views to Meshy or Tripo. Review account, cost and material before authorizing an external job. Images may include metadata.</li>
+<li>Choose a unique ID, a public label and a height. Inspect the model in Godot for scale, contact with the floor, silhouette and materials.</li>
+<li>Choose <strong>Install for Journey…</strong> on the renderer machine. Restart Stage and check the prop in inventory. Keep private backstory out of labels.</li>
+</ol>
+<p>Journey can build variations of caves and dungeons from installed parts. Editing a connected dungeon from a floor plan is a separate design proposal.</p>
+</section>
+<section id="network">
+<span class="num">05 &nbsp; Network</span><h2>Two machines</h2>
+<p>Replace <code>192.0.2.10</code> in both commands with the display Mac’s actual IPv4 address. Stage <strong>binds</strong> its own interface. Voice <strong>connects</strong> to that address. Both use the same parent port.</p>
+<small>Display Mac</small>
+<pre>./Stage.command --bind 192.0.2.10 --port 9010</pre>
+<small>Narrator Mac</small>
+<pre>./Voice.command --host 192.0.2.10 --port 9010</pre>
+<aside><p><strong>Use a trusted, isolated network.</strong> OSC here has no authentication or encryption. A reachable client can inspect the scene, request pictures and issue commands. Audio stays on the narrator’s Mac. Captions and control data cross the network. Never expose this listener to the public Internet.</p></aside>
+<p>Keep both system clocks synchronized. Allow UDP between these two machines for the parent and dynamically assigned room ports. Binding <code>0.0.0.0</code> listens on all IPv4 interfaces. Use the specific interface whenever possible. A client needs a concrete destination address.</p>
+</section>
+<section id="osc">
+<span class="num">06 &nbsp; Protocol</span><h2>OSC control</h2>
+<p>Use these read-only checks from the narrator machine before speaking. Substitute the Stage address, or use <code>127.0.0.1</code> on one machine.</p>
+<pre>python3 packages/osc/send.py --host 192.0.2.10 --discover 9010
+python3 packages/osc/send.py --host 192.0.2.10 --inspect 9010</pre>
+<dl>
+<dt>Discover</dt><dd><code>/stage/2/discover</code> lists addresses and typed arguments. <code>/stage/2/describe</code> lists the scene graph. <code>/stage/2/inspect</code> returns current state. Each query carries a 12-character hex nonce.</dd>
+<dt>Prepare</dt><dd>The parent handles activation and location builds. A prepared slot has a temporary room <code>port</code>. The current slot has a <code>scene_port</code>. Discover each room’s controls again after a transition.</dd>
+<dt>Perform</dt><dd>Director schedules flat OSC bundles with a take ID, pack ID, sequence number and absolute time tag. The room receives entry, camera and object cues. A sample of actual camera state or a frame receipt gives stronger evidence than a sent packet.</dd>
+</dl>
+</section>
+<section id="mcp">
+<span class="num">07 &nbsp; Agent access</span><h2>MCP tools</h2>
+<p>Configure an MCP client to run the following command over standard input and output. Use an absolute script path if the host starts in another folder. The UDP address selects a running Journey. Omitting both flags gives disk inventory only.</p>
+<pre>python3 apps/stage/stage_mcp.py --host 127.0.0.1 --port 9010</pre>
+<p>Call <code>server/discover</code> and <code>tools/list</code>. The server uses MCP revision <code>2026-07-28</code> for extensions. Older clients using the <code>2025-11-25</code> handshake can read resources and call the tools.</p>
+<dl>
+<dt><code>stage_inventory</code></dt><dd>Pass <code>{}</code>. Check <code>live</code>, <code>status</code>, available locations, missing dependencies, <code>current</code>, <code>camera</code> and the inventory revision.</dd>
+<dt><code>stage_preflight</code></dt><dd>Supply the setting and revision. Include the active slot for <code>viewTargets</code>, free positions, templates and controls. Check <code>ready</code>, <code>scope</code> and <code>issues</code>. A successful check leaves the scene unchanged.</dd>
+<dt><code>stage_look_at</code></dt><dd>Request a private 640 × 360 preview of an active subject. The player camera stays in place.</dd>
+<dt><code>stage_snapshot</code></dt><dd>Return a 1280 × 720 JPEG from the live room or from a private view. The picture excludes the DM overlay.</dd>
+</dl>
+</section>
+<section id="camera">
+<span class="num">08 &nbsp; Viewfinder</span><h2>Camera &amp; pictures</h2>
+<p>For a clean picture of the players’ current shot, call <code>stage_snapshot</code> with <code>{}</code>. To frame a specific object, check the active room first and choose an ID from <code>viewTargets</code>.</p>
+<small>stage_look_at · example arguments</small>
+<pre>{"target":"globe","framing":"medium"}</pre>
+<p>Inspect the preview for cropping and obstruction. Try <code>context</code> for a wider frame or <code>detail</code> for a closer view. Pass the returned <code>view</code> ID on the same MCP connection.</p>
+<small>stage_snapshot · replace the example ID</small>
+<pre>{"view":"returned_view_id"}</pre>
+<p>The larger picture captures the subject again, so moving objects may shift. A new visit or scene revision invalidates the view. Refresh the room and preview again. The client decides whether to save the returned image.</p>
+</section>
+<section id="events">
+<span class="num">09 &nbsp; Extensions</span><h2>Skills &amp; events</h2>
+<p>Look for <code>io.modelcontextprotocol/skills</code> and <code>io.modelcontextprotocol/events</code> in the server’s extension capabilities. Client support varies.</p>
+<h3>Read a skill</h3>
+<p>Call <code>skills/list</code>, then <code>skills/get</code> with its URI and <code>resources/read</code> for the selected file. Verify the size and digest. The three guides cover checking packs, rehearsing a location change and watching the camera.</p>
+<h3>Follow the camera</h3>
+<p>Call <code>events/list</code>. Open a long-running <code>events/stream</code> request with these parameters. Your MCP client supplies the request ID and protocol metadata.</p>
+<pre>{"name":"stage.camera.changed","cursor":null}</pre>
+<p>Wait for <code>notifications/events/active</code>. Read the initial camera from inventory, then handle <code>notifications/events/event</code> using the subscription ID. Samples contain position, forward direction, field of view, focus distance and focal length. These observations can skip intermediate frames.</p>
+<p>Save the latest cursor, deduplicate by event ID and refresh inventory after a gap. Send <code>notifications/cancelled</code> with the original <code>requestId</code> to stop. Clients that prefer polling can use <code>events/poll</code> with the same event name. Follow <code>hasMore</code> and <code>nextPollMs</code>.</p>
+<p>Other events are <code>stage.location.changed</code>, <code>stage.inventory.changed</code>, <code>stage.pack.missing</code> and <code>stage.preflight.completed</code>. Each server process retains up to 128 occurrences per type in memory. Preflight events cover only checks in that process.</p>
+<p>Read the MCP references for <a href="https://modelcontextprotocol.io/extensions/skills/overview">Skills</a> and <a href="https://modelcontextprotocol.io/extensions/events/overview">Events</a>.</p>
+</section>
+<section id="help">
+<span class="num">10 &nbsp; Reference</span><h2>Troubleshooting</h2>
+<details open><summary>Voice cannot reach Stage</summary><p>Wait for READY. Check the bind address and port, then run the OSC discovery command. If the lobby works but a room fails, check the room UDP port and clock synchronization. A different process may already occupy the chosen port.</p></details>
+<details><summary>The caption is correct but nothing happens</summary><p>Press D to check the decision, then I to verify the subject and its controls. Check the active room’s preflight issues. A conditional statement or an unavailable object may leave the scene unchanged.</p></details>
+<details><summary>The response seems late</summary><p>Compare the input backlog with the pause, recognition, model, MCP and build times. The reported speech-end to frame time already includes processing. Avoid adding those components twice. The measurement uses software clocks and excludes display hardware latency.</p></details>
+<details><summary>A picture fails or looks wrong</summary><p>Wait for the transition to settle. Check that Stage is graphical and the subject is present in the current room. Refresh the preview if the room changed. Capture one image at a time. A dropped UDP fragment requires a new capture.</p></details>
+</section>
+</main></div>
+<footer><div class="wrap"><span>Mythstage &nbsp; / &nbsp; Field guide</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
