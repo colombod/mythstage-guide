@@ -40,7 +40,7 @@ footer{font-size:14px;padding-bottom:20px}
 <div class="wrap layout">
 <nav aria-label="Guide">
 <b>At the table</b>
-<div><a href="#start">Your first scene</a><a href="#director">Director</a><a href="#stage">Stage &amp; Voice</a><a href="#workshop">Workshop</a></div>
+<div><a href="#start">Your first scene</a><a href="#director">Director</a><a href="#stage">Stage &amp; Voice</a><a href="#microphone">Microphone</a><a href="#workshop">Workshop</a></div>
 <b>Connections</b>
 <div><a href="#network">Two machines</a><a href="#osc">OSC control</a><a href="#mcp">MCP tools</a><a href="#camera">Camera &amp; pictures</a><a href="#events">Skills &amp; events</a></div>
 <b>Reference</b>
@@ -88,7 +88,17 @@ footer{font-size:14px;padding-bottom:20px}
 <p>Stage needs Python 3, Godot 4.8 and installed packs. Wait for <code>READY</code> and the location count. Stage opens no microphone. Add <code>--headless</code> for state and discovery tests only. Pictures and visual timing need the graphical renderer.</p>
 <h3>2. Connect the narrator</h3>
 <pre>./Voice.command --host 127.0.0.1 --port 9010</pre>
-<p>Voice uses the Mac’s default microphone, FFmpeg, the Director Python environment, local Whisper weights and oMLX. Select the recognizer with <code>--whisper base</code> or <code>--whisper small</code>. Starting Voice begins a <strong>new take</strong> and resets the existing Journey. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in Voice to disconnect. The independent Stage remains open.</p>
+<p>Voice uses the saved microphone or the Mac default. It requires FFmpeg, the Director Python environment, local Whisper weights and oMLX. Select the recognizer with <code>--whisper base</code> or <code>--whisper small</code>. Starting Voice begins a <strong>new take</strong> and resets the existing Journey. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in Voice to disconnect. The independent Stage remains open.</p>
+<h3 id="microphone">Choose a microphone or interface input</h3>
+<p>Open <strong>Microphone…</strong> in Director or use the settings command below. Pick a device by name, then choose the numbered input your mic is plugged into. <strong>Mix all inputs</strong> gives a mono mix. Select a single channel to leave other speakers or instruments out of the narration.</p>
+<pre>./Voice.command --settings</pre>
+<p>Click <strong>Test input</strong> and speak. The meter measures the local signal and discards the audio. Stop the test and choose <strong>Save</strong>. The next session uses that choice. To return to the system input, save <strong>Follow macOS default</strong>. These settings leave other apps unchanged.</p>
+<p>For a webcam or an iPhone available through <a href="https://support.apple.com/en-us/102546">Continuity Camera</a>, click <strong>Refresh</strong> after it appears on the Mac. If a saved device is missing, reconnect it or choose another explicitly.</p>
+<small>Terminal · replace USB Interface with the listed name</small>
+<pre>./Voice.command --list-inputs
+./Voice.command --input "USB Interface" --channel 2 --check-input
+./Voice.command --input "USB Interface" --channel 2 --save-input</pre>
+<p>Checking and saving leave the mic closed. For a single take, add <code>--input</code> and <code>--channel</code> to the normal Voice command without <code>--save-input</code>. Channel numbers start at 1. Reset the saved choice with <code>./Voice.command --input default --save-input</code>.</p>
 </section>
 <section id="workshop">
 <span class="num">04 &nbsp; Preparation</span><h2>Workshop</h2>
