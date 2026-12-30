@@ -15,13 +15,13 @@ header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items
 .brand{color:var(--pale);font:22px Georgia,serif;text-decoration:none;letter-spacing:1px}
 .brand span{color:var(--gold);padding-right:10px}.tag,nav b,.num,dt,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6%;align-items:start}
-nav{position:sticky;top:32px;padding-top:55px;font-size:15px}nav div{padding:12px 0 24px}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding-top:32px;font-size:15px}nav div{padding:12px 0 24px}
 nav a{display:block;padding:7px 0;color:var(--body);text-decoration:none}nav a:hover{color:var(--gold);text-decoration:underline}
 main{min-width:0;max-width:810px}section{padding:45px 0 38px;border-bottom:1px solid var(--line);scroll-margin-top:8px}
 h1,h2,h3{color:var(--pale);font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:12px 0 22px}
 h1{font-size:clamp(45px,5.5vw,76px);letter-spacing:-2.3px}h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1px}h3{font-size:26px;margin:30px 0 12px}
 .hero{position:relative;isolation:isolate;padding:58px 0 33px}.hero p{max-width:580px;font-size:19px;margin-bottom:0}
-svg{position:absolute;right:-1%;width:36%;top:6%;z-index:-1;opacity:.83}
+.hero>svg{position:absolute;right:0;width:36%;top:6%;z-index:-1;opacity:.83}
 strong{color:#eceee9;font-weight:600}p{margin:12px 0 18px}ul,ol{padding-left:23px}li{margin:9px 0}li::marker{color:var(--gold)}
 blockquote{font:italic 24px/1.5 Georgia,serif;color:var(--pale);margin:24px 0;padding:0 0 0 20px;border-left:2px solid var(--gold)}
 code,kbd,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em}code{color:var(--sea);overflow-wrap:anywhere}
@@ -31,20 +31,27 @@ aside{border-left:2px solid var(--sea);padding:1px 18px;background:#122228;margi
 dl{margin:18px 0}dt{margin:18px 0 4px}dd{margin:0 0 16px}dt code{letter-spacing:0;text-transform:none;font-size:15px}
 details{border-top:1px solid var(--line);padding:16px 0}summary{color:var(--pale);font-weight:600;cursor:pointer}
 footer{font-size:14px;padding-bottom:20px}
-@media(max-width:880px){.layout{display:block}nav{position:static;padding:14px 0 12px;border-bottom:1px solid var(--line)}nav div{display:inline;padding:0}nav a{display:inline-block;margin:1px 18px 1px 0;padding:3px 0}nav b{display:none}section,.hero{padding:32px 0}svg{width:31%;opacity:.54}.hero p{font-size:17px}body{font-size:16px}}
-@media(max-width:540px){svg{opacity:.25;width:43%}.tag{font-size:10px}h1{letter-spacing:-1.6px}pre{font-size:13px;padding:13px}blockquote{font-size:21px}nav a{font-size:14px}}
+@media(max-width:880px){.layout{display:block}nav{position:static;max-height:none;overflow:visible;padding:14px 0 12px;border-bottom:1px solid var(--line)}nav div{display:inline;padding:0}nav a{display:inline-block;margin:1px 18px 1px 0;padding:3px 0}nav b{display:none}section,.hero{padding:32px 0}.hero>svg{width:31%;opacity:.54}.hero p{font-size:17px}body{font-size:16px}}
+@media(max-width:540px){.hero>svg{opacity:.25;width:43%}.tag{font-size:10px}h1{letter-spacing:-1.6px}pre{font-size:13px;padding:13px}blockquote{font-size:21px}nav a{font-size:14px}}
+.skip{position:absolute;left:5%;top:-90px;background:var(--night);padding:12px;z-index:5}.skip:focus{top:8px}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;margin-top:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card{border:1px solid var(--line);border-radius:8px;padding:18px}.card h3{margin:0 0 10px}.card p{margin:0 0 12px}.card a{display:inline-block;padding:6px 0}
+.status{color:var(--gold);font-weight:600}.tools li{margin:16px 0}.tools strong{display:block}summary{min-height:44px}a{overflow-wrap:anywhere}section:focus{outline:none}
+@media(max-width:540px){.cards{grid-template-columns:1fr}header .wrap{align-items:flex-start}.tag{max-width:130px;text-align:right}}
+.demo{padding:20px;border:1px solid var(--line);border-radius:8px}.demo-scene{height:220px;background:#bd8655;position:relative;overflow:hidden;border-radius:5px;transition:background .35s}.demo-ridge{position:absolute;inset:25% -10% 0;background:#3e5556;clip-path:polygon(0 100%,0 60%,20% 0,40% 45%,58% 8%,83% 62%,100% 20%,100% 100%)}.demo-river{position:absolute;width:85%;height:45%;bottom:-12%;left:20%;background:#8bc2c3;transform:rotate(-22deg);border-radius:50%}.demo-sky{position:absolute;right:15%;top:12%;font-size:30px;color:#fff4bc}.demo-label{position:absolute;bottom:10px;left:12px;padding:3px 9px;background:#0c161b;color:var(--pale);font-size:14px}.demo-scene[data-light=moon]{background:#142b53}.demo-scene[data-light=moon] .demo-ridge{background:#223b4c}.demo-scene[data-light=moon] .demo-river{background:#597f9c}button{font:inherit;background:var(--sea);color:var(--night);border:2px solid transparent;padding:10px 14px;border-radius:5px;cursor:pointer;margin:4px 8px 6px 0;min-height:44px}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}#demo-reset{background:transparent;color:var(--sea);border-color:var(--sea)}#demo-result{min-height:130px}#demo-quote{color:var(--pale);font:italic 22px/1.5 Georgia,serif}@media(prefers-reduced-motion:reduce){.demo-scene{transition:none}}
 </style>
 </head>
 <body id="top">
+<a class="skip" href="#start">Skip to getting started</a>
 <header><div class="wrap"><a class="brand" href="#top"><span aria-hidden="true">✧</span>Mythstage</a><span class="tag">Field guide · macOS</span></div></header>
 <div class="wrap layout">
 <nav aria-label="Guide">
 <b>At the table</b>
-<div><a href="#start">Your first scene</a><a href="#director">Director</a><a href="#stage">Stage &amp; Voice</a><a href="#microphone">Microphone</a><a href="#workshop">Workshop</a></div>
+<div><a href="#start">Get started</a><a href="#walkthrough">Try it here</a><a href="#setup">What you need</a><a href="#rehearsal">First rehearsal</a><a href="#live">First live scene</a><a href="#director">Director</a><a href="#stage">Stage &amp; Voice</a><a href="#microphone">Microphone</a><a href="#workshop">Workshop</a><a href="#packs">Find tools &amp; packs</a><a href="#providers">Models &amp; chat</a></div>
 <b>Connections</b>
-<div><a href="#network">Two machines</a><a href="#osc">OSC control</a><a href="#mcp">MCP tools</a><a href="#camera">Camera &amp; pictures</a><a href="#events">Skills &amp; events</a></div>
+<div><a href="#connections">How it connects</a><a href="#network">Two machines</a><a href="#osc">OSC control</a><a href="#mcp">MCP tools</a><a href="#camera">Camera &amp; pictures</a><a href="#events">Skills &amp; events</a></div>
 <b>Reference</b>
-<div><a href="#help">Troubleshooting</a></div>
+<div><a href="#help">Troubleshooting</a><a href="#support">Help &amp; availability</a></div>
 </nav>
 <main>
 <section class="hero">
@@ -60,21 +67,59 @@ footer{font-size:14px;padding-bottom:20px}
 <h1>From narration<br>to a live scene</h1>
 <p>Speak as the dungeon master. Director interprets your words, Stage renders the scene for the table, and Workshop prepares the characters and props you want to use.</p>
 </section>
-<section id="start">
-<span class="num">01 &nbsp; Quick start</span><h2>Your first scene</h2>
-<p>These instructions assume an installed Mythstage workspace on a Mac. Run commands from its top-level folder. This guide contains no software downloads or asset packs.</p>
-<ol>
-<li>Start <strong>oMLX</strong> with the model selected in Director. Check the microphone permission for the app you launch from. Use headphones to keep the room audio out of the mic.</li>
-<li>Open <strong>Director.command</strong> and choose <strong>Narrate a journey · mic</strong>. Alternatively, run the command below. The combined launcher starts the renderer and picks a free loopback port.</li>
-</ol>
-<pre>./Live.command --journey --mic</pre>
-<p>Wait for <strong>Listening</strong>. With the observatory installed, try three separate phrases. Pause briefly after each one.</p>
-<blockquote>“We enter an observatory. A blue globe hangs above the desk.”<br>“The globe turns amber.”<br>“We move closer to the globe.”</blockquote>
-<p>Check the actual object, its colour and the camera in turn. A description of a distant location can leave the party where it is. Say that the party enters the new location when you intend to travel.</p>
+<section id="start" tabindex="-1">
+<span class="num">Start here · Mac</span><h2>Your first success</h2>
+<p>Start with a river valley and one change of light. Then use your voice to make the same change. Keep the player window private until you have checked it.</p>
+<div class="cards"><div class="card"><h3>I already have Mythstage</h3><p>You have the source folder, a working renderer and local tools on your Mac.</p><a href="#rehearsal">Open the private rehearsal →</a></div><div class="card"><h3>I’m new here</h3><p>Try the interactive illustration here. The application and its runtime need a separate local setup.</p><a href="#walkthrough">Try the page walkthrough →</a></div></div>
+<p>Director interprets your narration. Stage is the Godot window shown to players. Workshop prepares places and reusable content. Run terminal commands from the folder containing <code>Stage.command</code> and <code>Workshop.command</code>.</p>
+</section>
+<section id="walkthrough">
+<span class="num">Try it here · no installation</span><h2>Direct one change</h2>
+<p>This interactive illustration shows how a DM’s sentence becomes a checked scene change. It uses fixed examples and a simple diagram. It opens no microphone, calls no model and connects to no app.</p>
+<div class="demo"><div class="demo-scene" id="demo-scene" data-light="golden" role="img" aria-label="Illustrated valley in golden light"><span class="demo-sky">✦</span><div class="demo-ridge"></div><div class="demo-river"></div><span class="demo-label" id="demo-label">West Fork · golden light</span></div>
+<p id="demo-progress">1 of 3 · Describe a change.</p><p id="demo-quote">“Moonlight fills the valley.”</p>
+<button type="button" id="demo-next">Send the moonlight line</button> <button type="button" id="demo-reset">Start again</button>
+<div id="demo-result" role="status" aria-live="polite" aria-atomic="true"><p>Ready. The illustrated valley starts in golden light.</p></div></div>
+<noscript><p>With scripts disabled, follow this example in text. “Moonlight fills the valley” selects the available moonlight control. “Do not change the wind” holds the scene. “Golden evening light fills the valley” restores warm light. Each step should be checked against the displayed state.</p></noscript>
+<p>In the actual app, recognition and interpretation can vary. Check what appeared before repeating or correcting a line. <a href="#setup">See what you need for the real rehearsal</a>, or use the <a href="#live">installed microphone path</a>.</p>
+</section>
+<section id="setup">
+<span class="num">Before you begin</span><h2>What you need</h2>
+<p><strong>Application distribution is still being prepared.</strong> Application source is currently private. This guide has no application installer or complete built-in asset download. A source folder alone does not supply the runtime, speech weights or media. If you have no application files, you can try the illustration and read the workflow, then return when a compatible distribution is available.</p>
+<ul><li><strong>For the landscape rehearsal</strong> — a compatible Mythstage source folder, Python 3.10 or later with Tk, the Workshop dependencies, and Godot 4.8. You need no microphone or language model for the light buttons.</li>
+<li><strong>For speaking</strong> — add FFmpeg with AVFoundation support, faster-whisper with Base or Small weights already cached locally, a working microphone, and a running oMLX server with a compatible structured-output model.</li>
+<li><strong>For other places and characters</strong> — compatible installed packs. Some built-in rooms need separate meshes and sounds. A landscape recipe can supply the first place independently.</li></ul>
+<p>The desktop launchers try a project Python environment and the prepared local runtime. The Journey shortcut requires its prepared runtime wrapper. If that is missing, use a configured project environment to start <code>apps/director/live.py</code>, or use <a href="#stage">separate Stage and Voice</a> after configuring its Python dependencies. There is currently no automatic setup wizard for these dependencies.</p>
+<details><summary>Check the available commands before opening a microphone</summary><pre>./Stage.command --help
+./Voice.command --help
+./Live.command --help</pre><p>Expect usage text. Help does not test cached weights or the engine. If the last command reports a missing runtime, complete the local setup before using the Journey shortcut. A Tk import error means the selected Python cannot open the desktop windows.</p></details>
+</section>
+<section id="rehearsal">
+<span class="num">First rehearsal · no microphone</span><h2>Open West Fork</h2>
+<p>Use the West Fork example supplied with your compatible local installation. In the application folder, find <code>docs/workshop/examples/west-fork-1.1.0.landscape.json</code>. This guide distributes no application content.</p>
+<ol><li>Open <strong>Landscape Designer.command</strong>, or <strong>Workshop → Landscapes…</strong>.</li>
+<li>Choose <strong>Open brief or pack…</strong> and select that local example JSON. Check <strong>west-fork</strong>, <strong>1.1.0</strong>, <strong>valley</strong>, <strong>river</strong> and <strong>golden</strong>.</li>
+<li>Choose <strong>Rehearse in Godot</strong>. Wait for the light buttons to become available. The private player should show a river valley in warm light.</li>
+<li>Choose <strong>Moon</strong>, let it settle, then <strong>Golden</strong>. Check the sky and ground while the view stays in place.</li></ol>
+<p>Close the landscape editor to end the rehearsal. Reopening the saved recipe restores its original settings. The light buttons change this private preview. To make the place available to narration, select it for Journey next.</p>
+<aside><p><strong>If the renderer cannot start</strong>, check Godot 4.8. Private previews use the prepared engine path or the <code>GODOT</code> environment variable. With Godot installed in Applications, launch from Terminal using <code>GODOT=/Applications/Godot.app/Contents/MacOS/Godot "./Landscape Designer.command"</code>.</p></aside>
+</section>
+<section id="live">
+<span class="num">First live scene</span><h2>Ask for moonlight</h2>
+<ol><li>In Landscape Designer, choose <strong>Journey packs… → Install saved pack…</strong> and select West Fork. Check version <strong>1.1.0</strong>. Close the editor and any old Stage. Packs are loaded when Stage starts.</li>
+<li>Start <strong>oMLX</strong>. In <strong>Director → Model settings…</strong>, check the exact installed oMLX model and save. Check your <a href="#microphone">microphone and channel</a>. Use headphones.</li>
+<li>Start Stage in one Terminal window, then Voice in a second window using the commands below. Run both from the application folder. Wait for <strong>READY</strong> before starting Voice.</li></ol>
+<small>Terminal A · display</small><pre>./Stage.command --bind 127.0.0.1 --port 9010</pre>
+<small>Terminal B · narration</small><pre>./Voice.command --host 127.0.0.1 --port 9010 --whisper base</pre>
+<p>Voice starts microphone input and clears the current take. Wait for <strong>Listening</strong> and a level bar that responds. Keep one Voice connected to this Stage.</p>
+<p>Use <code>--whisper small</code> if only Small is cached. Speak one line, then wait for the visible result before continuing.</p>
+<blockquote>“We enter West Fork, the river valley.”<br>“Moonlight fills the valley.”<br>“Golden evening light fills the valley.”</blockquote>
+<p>First look for the valley in golden light. On the second line, the same place should become a night scene with the camera staying put. The third restores warm light. Use <kbd>D</kbd> to inspect what was heard and directed if the result differs. Use <kbd>I</kbd> to check available controls.</p>
+<p><strong>Stop and reset.</strong> Press <kbd>Ctrl+C</kbd> in Terminal B to stop Voice. Stage stays on its last scene. Starting Voice again clears the take and returns to a fresh lobby. To reload packs, stop Voice, press <kbd>Esc</kbd> in Stage, then restart Stage before Voice. West Fork remains installed, while the old take’s lighting changes are cleared. Close the I and D panels and hide the timing strip with <kbd>H</kbd> before sharing the view. H leaves microphone input active.</p>
 </section>
 <section id="director">
 <span class="num">02 &nbsp; Direction</span><h2>Director</h2>
-<p>Director listens to speech, asks local oMLX what changes and checks the proposed scene against the installed controls. Timed OSC bundles carry the resulting performance to Stage.</p>
+<p>The combined shortcut <strong>Director → Narrate a journey · mic</strong> starts its own player and microphone input. Use it when you want one launch to own both. Press <kbd>Esc</kbd> in that player to end both. The separate Stage and Voice path above lets the display stay open.</p><p>Director listens to speech, asks local oMLX what changes and checks the proposed scene against the installed controls. Timed OSC bundles carry the resulting performance to Stage.</p>
 <p>For a rehearsal from audio, supply a local WAV file. The listener receives audio as playback advances. The example path is a placeholder for your file.</p>
 <pre>./Live.command --journey --audio "/path/to/narration.wav" --once</pre>
 <p>Use <kbd>I</kbd> to inspect the current inventory. <kbd>D</kbd> shows recent captions, decisions and timings. Page with <kbd>←</kbd> and <kbd>→</kbd>. <kbd>H</kbd> hides the overlay for players. <kbd>Esc</kbd> closes the player.</p>
@@ -93,7 +138,7 @@ footer{font-size:14px;padding-bottom:20px}
 <p>Open <strong>Microphone…</strong> in Director or use the settings command below. Pick a device by name, then choose the numbered input your mic is plugged into. <strong>Mix all inputs</strong> gives a mono mix. Select a single channel to leave other speakers or instruments out of the narration.</p>
 <pre>./Voice.command --settings</pre>
 <p>Click <strong>Test input</strong> and speak. The meter measures the local signal and discards the audio. Stop the test and choose <strong>Save</strong>. The next session uses that choice. To return to the system input, save <strong>Follow macOS default</strong>. These settings leave other apps unchanged.</p>
-<p>For a webcam or an iPhone available through <a href="https://support.apple.com/en-us/102546">Continuity Camera</a>, click <strong>Refresh</strong> after it appears on the Mac. If a saved device is missing, reconnect it or choose another explicitly.</p>
+<p>For a webcam or an iPhone available as a Mac audio input, click <strong>Refresh</strong> after it appears on the Mac. If a saved device is missing, reconnect it or choose another explicitly.</p>
 <small>Terminal · replace USB Interface with the listed name</small>
 <pre>./Voice.command --list-inputs
 ./Voice.command --input "USB Interface" --channel 2 --check-input
@@ -111,11 +156,31 @@ footer{font-size:14px;padding-bottom:20px}
 <li>Choose a unique ID, a public label and a height. Inspect the model in Godot for scale, contact with the floor, silhouette and materials.</li>
 <li>Choose <strong>Install for Journey…</strong> on the renderer machine. Restart Stage and check the prop in inventory. Keep private backstory out of labels.</li>
 </ol>
-<p>Journey can build variations of caves and dungeons from installed parts. Editing a connected dungeon from a floor plan is a separate design proposal.</p>
+<p>Dungeon Designer provides a private gate and stair rehearsal. Publish a reviewed plan, assemble it into a compatible common pack and install it before a new Journey. Journey exposes three named rooms with shared gate state. It changes between them by cut or dissolve. A city export reopens in Workshop.</p>
+</section>
+<section id="packs">
+<span class="num">Choose your content</span><h2>Find tools &amp; packs</h2>
+<p>The following tools are available in the documented installed workspace. Check your local version for these entry points. Open Workshop for the editors. The named command-line tools also provide private MCP interfaces for compatible hosts.</p>
+<ul class="tools"><li><strong>A landscape</strong><a href="#rehearsal">Landscape Designer</a> edits terrain, water and light. Creative Brief keeps the source description and samples. Pack Builder verifies, publishes and selects versioned landscapes.</li>
+<li><strong>A gate and stairs</strong>Dungeon Designer opens under <strong>Locations…</strong> or <strong>Dungeon Designer.command</strong>. Rehearse with <strong>Raise gate</strong>, then <strong>Step through</strong>. Restart after edits.</li>
+<li><strong>A spell or atmosphere</strong>Effect Designer opens under <strong>Effects…</strong>. Choose a supplied collection, save the design and use <strong>Install for Journey</strong>. Actor spells need a compatible performer.</li>
+<li><strong>A settlement</strong><strong>The King’s Road…</strong> brings Architecture Designer, City Designer and Encounter Designer together. Rehearse privately, keep encounter notes on the DM side and export city settings for Workshop.</li>
+<li><strong>A prop or performer</strong><a href="#workshop">Scene props…</a> imports static GLBs. <strong>Cast…</strong> lists fitted performers and their controls. A character study needs a compatible fitted asset and reviewed motion before play.</li></ul>
+<h3>Install a trusted pack</h3><ol><li>For a <code>.landscape.json</code>, use <strong>Landscapes… → Journey packs… → Install saved pack…</strong>. For a common <code>.mythstage.zip</code>, open <strong>Install Packs.command</strong>. <strong>Cast… → Install packs…</strong> also supports the original single-performer and effects archives.</li><li>Read the installed names and any skipped items. A pack can hold places, props, effects and performers. The recipient must have compatible renderer adapters.</li><li>Close and restart Stage. Check <kbd>I</kbd>, enter the installed place by its public name and try one supported change.</li></ol>
+<p>A running renderer retains its current library. Restarting Voice alone clears the take without loading newly selected packs. For a landscape rollback, select an earlier saved version and restart Stage. <strong>Deactivate selected</strong> keeps its saved files.</p>
+<p>There is currently no public pack catalog or complete built-in media bundle on this site. Use the example from your installation or a compatible pack from an author you trust. A successful import checks compatibility and integrity. Review appearance and movement before showing it to players.</p>
+</section>
+<section id="providers">
+<span class="num">Check your installed version</span><h2>Models &amp; chat</h2>
+<dl><dt>Live narration · local oMLX</dt><dd>Journey and Voice use the local oMLX server, even if the desktop’s general provider is set to OpenAI. Match the exact installed model ID in Model settings. Cached Whisper handles English recognition locally. Base is the Journey launcher default. The server and speech cache must be ready before speaking.</dd>
+<dt>One completed turn · desktop</dt><dd>In Director, select a compatible installed fixed scene, choose <strong>Open stage</strong>, select <strong>DM</strong>, type a completed turn and choose <strong>Stage this turn</strong>. This desktop path supports the configured oMLX or OpenAI provider. OpenAI sends text and relevant scene context externally and can incur charges. Configure credentials locally. <strong>Record → Stop and stage</strong> submits a recorded turn.</dd>
+<dt>A chat or agent host · optional MCP</dt><dd>A compatible local MCP host can submit narration to an existing Journey. Start <code>./Live.command --journey --host-input</code> with the local model ready, then configure the host to run the Journey MCP entry below from the application folder. Use <code>journey_sessions</code> to select a session, <code>journey_inspect</code> to check it, then <code>journey_narrate</code> with that session, a unique request ID and text. Follow <code>journey_turn</code> and inspect the result. The host must support this connection. This guide offers no one-click chat integration.</dd></dl>
+<pre>.runtime/python apps/director/journey_mcp.py</pre>
+<p>These optional interfaces depend on your installed application version and host. Check the local tool list before configuring them. Broader provider selection and integrated chat onboarding remain in development. The local host route is separate from the <a href="#mcp">Stage inspection tools</a>. Stage preflight cannot submit narration or perform an action. The desktop text box controls its fixed-scene mode.</p>
 </section>
 <section id="network">
 <span class="num">05 &nbsp; Network</span><h2>Two machines</h2>
-<p>Replace <code>192.0.2.10</code> in both commands with the display Mac’s actual IPv4 address. Stage <strong>binds</strong> its own interface. Voice <strong>connects</strong> to that address. Both use the same parent port.</p>
+<p><strong>Advanced LAN path · unverified in this guide edition.</strong> The first-run path uses one Mac. Secure remote access, clock recovery and synchronized displays need separate qualification. The current launchers provide no authenticated relay.</p><p>Replace <code>192.0.2.10</code> in both commands with the display Mac’s actual IPv4 address. Stage <strong>binds</strong> its own interface. Voice <strong>connects</strong> to that address. Both use the same parent port.</p>
 <small>Display Mac</small>
 <pre>./Stage.command --bind 192.0.2.10 --port 9010</pre>
 <small>Narrator Mac</small>
@@ -167,15 +232,29 @@ python3 packages/osc/send.py --host 192.0.2.10 --inspect 9010</pre>
 <p>Wait for <code>notifications/events/active</code>. Read the initial camera from inventory, then handle <code>notifications/events/event</code> using the subscription ID. Samples contain position, forward direction, field of view, focus distance and focal length. These observations can skip intermediate frames.</p>
 <p>Save the latest cursor, deduplicate by event ID and refresh inventory after a gap. Send <code>notifications/cancelled</code> with the original <code>requestId</code> to stop. Clients that prefer polling can use <code>events/poll</code> with the same event name. Follow <code>hasMore</code> and <code>nextPollMs</code>.</p>
 <p>Other events are <code>stage.location.changed</code>, <code>stage.inventory.changed</code>, <code>stage.pack.missing</code> and <code>stage.preflight.completed</code>. Each server process retains up to 128 occurrences per type in memory. Preflight events cover only checks in that process.</p>
-<p>Read the MCP references for <a href="https://modelcontextprotocol.io/extensions/skills/overview">Skills</a> and <a href="https://modelcontextprotocol.io/extensions/events/overview">Events</a>.</p>
+<p>Use the capabilities returned by your server and client to choose the available extension operations.</p>
 </section>
+<section id="connections"><span class="num">System overview</span><h2>How the parts connect</h2><figure><img src="figures/system.svg" width="960" height="842" alt="Voice transcribes speech for Director. Director consults local oMLX and Stage MCP, sends timed OSC to Godot and reads state back. Godot loads selected libraries and displays the player view."><figcaption>Director checks what the renderer can supply before sending a cue. A sent cue alone cannot confirm the final picture.</figcaption></figure></section>
 <section id="help">
 <span class="num">10 &nbsp; Reference</span><h2>Troubleshooting</h2>
-<details open><summary>Voice cannot reach Stage</summary><p>Wait for READY. Check the bind address and port, then run the OSC discovery command. If the lobby works but a room fails, check the room UDP port and clock synchronization. A different process may already occupy the chosen port.</p></details>
+<details open><summary>I have no app, runtime or packs</summary><p>Start with <a href="#setup">What you need</a>. There is no complete application download here yet. The page walkthrough illustrates the workflow. A source folder still needs its runtime. Other scenes may also need separately installed media.</p></details>
+<details><summary>The launcher closes, or a model is missing</summary><p>Run the launcher in Terminal to retain the error. Check the selected Python, Tk and prepared runtime. Start oMLX with the exact configured model. Match Base or Small to cached speech weights. The live recognizer only uses local files.</p></details>
+<details><summary>Stage is ready but nobody hears me</summary><p>Stage alone waits for a controller. Start Voice only when you are ready to reset the take. If Listening has a flat meter, check the chosen input, channel and launch-app microphone permission. Use the local input test before trying another scene.</p></details>
+<details><summary>My pack is installed but absent</summary><p>Close and restart Stage, check the selected version and public name, then inspect a compatible room. A prop needs a free position. A spell can need a fitted caster. Check skipped items in a multi-pack install.</p></details>
+<details><summary>Voice cannot reach Stage</summary><p>Wait for READY. Check the bind address and port, then run the OSC discovery command. If the lobby works but a room fails, check the room UDP port and clock synchronization. A different process may already occupy the chosen port.</p></details>
 <details><summary>The caption is correct but nothing happens</summary><p>Press D to check the decision, then I to verify the subject and its controls. Check the active room’s preflight issues. A conditional statement or an unavailable object may leave the scene unchanged.</p></details>
 <details><summary>The response seems late</summary><p>Compare the input backlog with the pause, recognition, model, MCP and build times. The reported speech-end to frame time already includes processing. Avoid adding those components twice. The measurement uses software clocks and excludes display hardware latency.</p></details>
 <details><summary>A picture fails or looks wrong</summary><p>Wait for the transition to settle. Check that Stage is graphical and the subject is present in the current room. Refresh the preview if the room changed. Capture one image at a time. A dropped UDP fragment requires a new capture.</p></details>
 </section>
+<section id="support"><span class="num">Help &amp; availability</span><h2>When you need help</h2><p>Return to the <a href="#rehearsal">no-microphone rehearsal</a> to check the renderer separately from speech. If it works, check the local model and microphone, then reconnect one Voice.</p><p>When reporting a problem to the person maintaining your installation or the author who supplied your pack, include your application version or source edition, macOS and Godot versions, the launcher used, pack ID and version, and the exact visible error. Say which step succeeded last and what you expected to see. Share a short, redacted error excerpt. Keep credentials and private session notes out of the report.</p><p>Guide edition 1.1 · 30 December 2026. The documented landscape’s data installation and light controls were checked using an isolated renderer. Spoken instructions describe the expected private rehearsal. Device input, model quality and the visible result depend on your setup. Application installation, broader provider support and integrated chat discovery are still being developed.</p></section>
 </main></div>
 <footer><div class="wrap"><span>Mythstage &nbsp; / &nbsp; Field guide</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(()=>{
+const next=document.getElementById('demo-next'),reset=document.getElementById('demo-reset'),scene=document.getElementById('demo-scene'),label=document.getElementById('demo-label'),result=document.getElementById('demo-result'),progress=document.getElementById('demo-progress'),quote=document.getElementById('demo-quote');
+const turns=[{light:'moon',text:'“Moonlight fills the valley.”',decision:'Director chooses the available lighting control and checks the current room.',effect:'Stage applies moonlight. The same valley and viewpoint remain in place.',next:'Send the instruction to hold'},{light:'moon',text:'“Do not change the wind.”',decision:'Director recognizes a negated change and holds.',effect:'Stage stays moonlit. Wind and camera remain as they were.',next:'Send the golden light correction'},{light:'golden',text:'“Golden evening light fills the valley.”',decision:'Director checks the available golden lighting control.',effect:'Stage returns to warm light. The correction names the state you want.',next:'Walkthrough finished'}];let step=0;
+function start(){step=0;scene.dataset.light='golden';scene.setAttribute('aria-label','Illustrated valley in golden light');label.textContent='West Fork · golden light';progress.textContent='1 of 3 · Describe a change.';quote.textContent=turns[0].text;next.textContent='Send the moonlight line';next.disabled=false;result.replaceChildren();const p=document.createElement('p');p.textContent='Ready. The illustrated valley starts in golden light.';result.append(p)}
+next.addEventListener('click',()=>{if(step>=turns.length)return;const t=turns[step++];scene.dataset.light=t.light;scene.setAttribute('aria-label','Illustrated valley in '+t.light+' light');label.textContent='West Fork · '+t.light+' light';result.replaceChildren();for(const value of [t.text,t.decision,t.effect]){const p=document.createElement('p');p.textContent=value;result.append(p)}next.textContent=t.next;progress.textContent=step+' of 3 · '+(step===3?'Correction applied.':'Checked and applied.');if(step<3)quote.textContent=turns[step].text;else{quote.textContent='You have changed, held and corrected the scene.';next.disabled=true;reset.focus()}});reset.addEventListener('click',start);
+})();
+</script>
 </body></html>
