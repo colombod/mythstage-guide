@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 842" width="960" height="842" role="img" aria-labelledby="title desc" lang="en"><title id="title">Who runs the scene?</title><desc id="desc">Voice and Director run on the narrator Mac. A local model advises Director. Stage MCP observes Godot. Director sends timed OSC and reads back state. The renderer loads Workshop content and presents the player view.</desc><defs>
+<marker id="arrow102e3b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#102e3b" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="arrow00675f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#00675f" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="arrow97441f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#97441f" d="M0 0L8 4L0 8Z"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="842" rx="0" fill="#fbf8f0" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="960" height="88" rx="0" fill="#102e3b" stroke="none" stroke-width="1.6"/>
+<text x="28" y="55" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="white">Who runs the scene?</text>
+<text x="930" y="52" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#eac782">MYTHSTAGE   /   01</text>
+<rect x="26" y="120" width="245" height="122" rx="12" fill="white" stroke="#00675f" stroke-width="1.6"/>
+<path d="M10 9a6 6 0 0 1 12 0v7a6 6 0 0 1-12 0z M5 15v1a11 11 0 0 0 22 0v-1 M16 27v4 M11 31h10" transform="translate(44 136)" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="160" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#00675f">Voice</text>
+<text x="45" y="192" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Mic → FFmpeg</text>
+<text x="45" y="217" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Whisper → text</text>
+<rect x="356" y="120" width="248" height="300" rx="12" fill="#e3f3eb" stroke="#00675f" stroke-width="1.6"/>
+<path d="M3 16a13 13 0 1 0 26 0a13 13 0 1 0-26 0 M10 22l4-8 8-4-4 8z M16 3v3 M16 26v3 M3 16h3 M26 16h3" transform="translate(374 136)" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="418" y="160" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#00675f">Director</text>
+<text x="375" y="192" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Owns the take</text>
+<text x="375" y="217" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">and chooses cues.</text>
+<path d="M375 244H585" fill="none" stroke="#9cc5b6" stroke-width="2.3" stroke-linejoin="round"/>
+<text x="375" y="273" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Read live inventory.</text>
+<text x="375" y="301" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Ask for a decision.</text>
+<text x="375" y="329" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Check the visit.</text>
+<text x="375" y="357" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Bind to controls.</text>
+<text x="375" y="385" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Inspect the result.</text>
+<rect x="689" y="120" width="245" height="122" rx="12" fill="white" stroke="#00675f" stroke-width="1.6"/>
+<path d="M3 5h26v18H16l-7 6v-6H3z M8 11h16 M8 17h10" transform="translate(707 136)" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="751" y="160" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#00675f">Local oMLX</text>
+<text x="708" y="192" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Text and context in</text>
+<text x="708" y="217" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">JSON choice out</text>
+<rect x="26" y="298" width="245" height="122" rx="12" fill="white" stroke="#00675f" stroke-width="1.6"/>
+<path d="M3 13a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M20 20l9 9 M8 13l4 4 6-8" transform="translate(44 314)" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="338" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#00675f">Stage MCP</text>
+<text x="45" y="370" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Inventory and checks</text>
+<text x="45" y="395" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Read-only for play</text>
+<rect x="689" y="298" width="245" height="122" rx="12" fill="#ffeed8" stroke="#97441f" stroke-width="1.6"/>
+<path d="M4 28l2-8L23 3l6 6-17 17z M19 7l6 6 M6 20l6 6 M19 28h10" transform="translate(707 314)" fill="none" stroke="#97441f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="751" y="338" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#97441f">Workshop</text>
+<text x="708" y="370" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Private designs</text>
+<text x="708" y="395" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Select public items</text>
+<rect x="689" y="511" width="245" height="138" rx="12" fill="#ffeed8" stroke="#97441f" stroke-width="1.6"/>
+<path d="M3 5h6v23H3z M12 3h6v25h-6z M21 7l5-1 4 21-5 1z M3 21h6 M12 10h6" transform="translate(707 527)" fill="none" stroke="#97441f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="751" y="551" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#97441f">Libraries</text>
+<text x="708" y="583" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Sets, props, effects</text>
+<text x="708" y="608" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">and fitted performers</text>
+<text x="708" y="633" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">on the display Mac</text>
+<rect x="26" y="511" width="578" height="138" rx="12" fill="#e3f3eb" stroke="#00675f" stroke-width="1.6"/>
+<path d="M2 5h28v20H2z M10 29h12 M16 25v4 M3 22l9-10 5 6 4-4 8 8 M23 10h1" transform="translate(44 527)" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="551" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#00675f">Stage   /   Godot 4.8</text>
+<text x="45" y="583" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Owns the live rooms, clock and rendering.</text>
+<text x="45" y="608" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Session UDP port plus a port per room.</text>
+<text x="45" y="633" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Controls and state travel over OSC.</text>
+<path d="M271 185H352" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<text x="313" y="171" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102e3b">text</text>
+<path d="M604 163H685" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<text x="644.5" y="153" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102e3b">ask</text>
+<path d="M689 212H608" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow00675f)"/>
+<text x="648.5" y="202" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#00675f">reply</text>
+<path d="M356 343H275" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<text x="315.5" y="333" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102e3b">stdio</text>
+<path d="M271 393H352" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow00675f)"/>
+<text x="311.5" y="383" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#00675f">report</text>
+<path d="M76 420V507" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<path d="M201 511V424" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow00675f)"/>
+<text x="138.5" y="459" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#102e3b">OSC reads</text>
+<text x="138.5" y="482" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#00675f">state ↑</text>
+<path d="M419 420V507" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<path d="M546 511V424" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow00675f)"/>
+<text x="482.5" y="459" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#102e3b">timed OSC</text>
+<text x="482.5" y="482" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#00675f">reply ↑</text>
+<path d="M810 420V507" fill="none" stroke="#97441f" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow97441f)"/>
+<text x="823" y="472" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#97441f">install</text>
+<path d="M689 585H608" fill="none" stroke="#97441f" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow97441f)"/>
+<text x="646" y="573" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#97441f">load</text>
+<path d="M312 649V700" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<rect x="26" y="704" width="578" height="72" rx="12" fill="#102e3b" stroke="none" stroke-width="1.6"/>
+<text x="315" y="748" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">Player screen   /   share this window only</text>
+<text x="637" y="727" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#102e3b">Mic audio stays with Voice.</text>
+<text x="637" y="756" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#102e3b">Captions reach Stage.</text>
+<path d="M30 811h45" fill="none" stroke="#102e3b" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow102e3b)"/>
+<text x="90" y="817" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#102e3b">Requests and cues</text>
+<path d="M354 811h45" fill="none" stroke="#00675f" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow00675f)"/>
+<text x="414" y="817" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#00675f">Replies</text>
+<path d="M640 811h45" fill="none" stroke="#97441f" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow97441f)"/>
+<text x="700" y="817" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#97441f">Installed data</text>
+</svg>
