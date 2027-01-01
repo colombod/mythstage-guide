@@ -65,7 +65,7 @@ figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figcaption{
 </g></svg>
 <span class="num">Operator’s manual</span>
 <h1>From narration<br>to a live scene</h1>
-<p><a href="#monday-demo">Monday demo script</a> · <a href="#smart-tools">Eight Smart Tools</a> · <a href="#pack-check">Check a pack</a></p>
+<p><a href="#monday-demo">Monday demo script</a> · <a href="#smart-tools">Eight Smart Tools</a> · <a href="#tool-settings">Tool settings</a> · <a href="#pack-check">Check a pack</a></p>
 <p>Speak as the dungeon master. Director interprets your words, Stage renders the scene for the table, and Workshop prepares the characters and props you want to use.</p>
 </section>
 <section id="monday-demo">
@@ -196,7 +196,7 @@ figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figcaption{
 <h3>Prepare a reusable prop</h3>
 <pre>./Workshop.command --assets</pre>
 <ol>
-<li>Paste a description and choose <strong>Find props with oMLX</strong>, or write a brief for one object. Compare the suggestion with the original passage.</li>
+<li>Paste a description and choose <strong>Find props from text…</strong>, or write a brief for one object. Compare the suggestion with the original passage.</li>
 <li>Import a self-contained static GLB, or supply a brief or reference views to Meshy or Tripo. Review account, cost and material before authorizing an external job. Images may include metadata.</li>
 <li>Choose a unique ID, a public label and a height. Inspect the model in Godot for scale, contact with the floor, silhouette and materials.</li>
 <li>Choose <strong>Install for Journey…</strong> on the renderer machine. Restart Stage and check the prop in inventory. Keep private backstory out of labels.</li>
@@ -218,6 +218,34 @@ figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figcaption{
 <dt>Encounter Designer</dt><dd><strong>The King’s Road… → Encounter · DM only</strong><br>Add a note at the bridge. Save private… keeps the plan and notes. Share only the city export when you need a public layout.</dd>
 </dl>
 <p>For a static mesh choose <strong>Designers → Scene props…</strong>. For fitted performers use <strong>Cast &amp; packs…</strong>.</p>
+<h3 id="tool-settings">Tool settings</h3>
+<h4>Choose a model for text proposals</h4>
+<ol>
+<li>Open <strong>Workshop.command → Settings… → Choose model… → Direction</strong>. Scene props also has <strong>Settings…</strong>. Under <strong>Decisions</strong>, choose one service.
+<ul>
+<li><strong>oMLX</strong> is the default for drafts. Start the local server and use <strong>auto</strong> for its configured address. For an unauthenticated local server enter its loopback URL.</li>
+<li><strong>Ollama</strong> needs a local model. Start Ollama and check <strong>Local server</strong>. The default is <code>http://127.0.0.1:11434</code>.</li>
+<li><strong>OpenAI API</strong> uses <strong>Credential file → Choose…</strong> and <strong>Variable name</strong>. Select a private local file containing the key and enter its variable name, such as <code>OPENAI_API_KEY</code>. API usage is billed separately.</li>
+<li><strong>ChatGPT plan</strong> uses <strong>Sign in with ChatGPT</strong>. Approve access in the browser and select your eligible personal account. Plan usage or credits apply.</li>
+</ul>
+</li>
+<li>Choose <strong>Find models</strong>, select a model and click <strong>Save settings</strong>. <strong>Test model</strong> sends a short example and can incur cloud charges. If access fails, check the server address and model ID, or the credential file and variable name or signed-in account.
+</li>
+<li>To use that saved choice for Workshop proposals, enable <strong>Use saved model for Workshop drafts</strong> and confirm. If you change settings, save, turn the option off and on again, then confirm the new choice. Turn it off to return to local oMLX.
+</li>
+<li>In <strong>Designers</strong>, enter your text and choose <strong>Scene props… → Find props from text…</strong>, <strong>Locations… → Propose from text</strong>, <strong>Effects… → Add draft from text…</strong>, <strong>Landscapes… → Propose from brief</strong> or <strong>The King’s Road… → Propose</strong>. Review the result before using it.</li></ol>
+<p>For cloud drafts, Workshop asks before sending your text and drafting instructions to OpenAI. Scene props sends the entire passage. For <strong>The King’s Road</strong>, one confirmation covers <strong>two requests</strong>, one for Architecture and one for City. Both use the same written description. Derived art direction, reference samples and encounter notes stay local. Decline to cancel both requests.</p>
+<p><strong>Review against brief</strong> for a landscape recipe, dungeon <strong>Direct with oMLX</strong> and model-backed CLI and MCP proposals use local oMLX. Manual edits, validation, pack checks and rehearsal buttons need no language model.</p>
+<h4>Set up Meshy or Tripo for a prop</h4>
+<ol>
+<li>In <strong>Settings… → 3D generation</strong>, enter the provider key in its masked field. Choose <strong>Save</strong>, <strong>Replace</strong> for a new key, or <strong>Remove</strong> and confirm to delete that saved key. Workshop and Dungeon Designer share <code>~/.config/mythstage/providers.json</code>. The file stays on this Mac in plaintext with owner-only permissions. Saving alone skips verification and generation.
+</li>
+<li>Check which source wins. Explicit Dungeon keys come first, then <code>MESHY_API_KEY</code> or <code>TRIPO_API_KEY</code> for the selected provider, then the profile. Dungeon can choose a custom profile. With no key, the installed provider CLI can use its own sign-in. Removing a profile key leaves other sources available.
+</li>
+<li>Open <strong>Designers → Scene props… → Brief &amp; views</strong>, select <strong>Meshy</strong> or <strong>Tripo</strong> and choose <strong>Check account</strong>. This uses the provider CLI for a read-only balance check. If it fails, check the CLI and the highest-priority credential.
+</li>
+<li>Choose <strong>Review paid generation…</strong> and check the brief or images, including image metadata, and the cost. Tripo offers a credit estimate. Check Meshy pricing for the selected operation. Final confirmation sends the material and starts a paid job. Meshy texturing is a separate paid step. If a submission is uncertain, check provider history before retrying.
+</li></ol>
 <h3 id="pack-check">Check West Fork without installing</h3>
 <p>From the application root, run this block in one Terminal with Python 3.10+ and the local West Fork example. It creates a temporary ZIP, verifies its contents and checks compatibility. Stop on any error.</p>
 <pre>work=$(mktemp -d)
@@ -312,7 +340,7 @@ python3 packages/osc/send.py --host 192.0.2.10 --inspect 9010</pre>
 <details><summary>The response seems late</summary><p>Compare the input backlog with the pause, recognition, model, MCP and build times. The reported speech-end to frame time already includes processing. Avoid adding those components twice. The measurement uses software clocks and excludes display hardware latency.</p></details>
 <details><summary>A picture fails or looks wrong</summary><p>Wait for the transition to settle. Check that Stage is graphical and the subject is present in the current room. Refresh the preview if the room changed. Capture one image at a time. A dropped UDP fragment requires a new capture.</p></details>
 </section>
-<section id="support"><span class="num">Help &amp; availability</span><h2>When you need help</h2><p>Return to the <a href="#rehearsal">no-microphone rehearsal</a> to check the renderer separately from speech. If it works, check the local model and microphone, then reconnect one Voice.</p><p>When reporting a problem to the person maintaining your installation or the author who supplied your pack, include your application version or source edition, macOS and Godot versions, the launcher used, pack ID and version, and the exact visible error. Say which step succeeded last and what you expected to see. Share a short, redacted error excerpt. Keep credentials and private session notes out of the report.</p><p>Guide edition 1.3 · 1 January 2027. The documented landscape’s data installation and light controls were checked using an isolated renderer. Spoken instructions describe the expected private rehearsal. Device input, model quality and the visible result depend on your setup. Application installation, broader provider support and integrated chat discovery are still being developed.</p></section>
+<section id="support"><span class="num">Help &amp; availability</span><h2>When you need help</h2><p>Return to the <a href="#rehearsal">no-microphone rehearsal</a> to check the renderer separately from speech. If it works, check the local model and microphone, then reconnect one Voice.</p><p>When reporting a problem to the person maintaining your installation or the author who supplied your pack, include your application version or source edition, macOS and Godot versions, the launcher used, pack ID and version, and the exact visible error. Say which step succeeded last and what you expected to see. Share a short, redacted error excerpt. Keep credentials and private session notes out of the report.</p><p>Guide edition 1.3.1 · 1 January 2027. The documented landscape’s data installation and light controls were checked using an isolated renderer. Spoken instructions describe the expected private rehearsal. Device input, model quality and the visible result depend on your setup. Application installation, broader provider support and integrated chat discovery are still being developed.</p></section>
 </main></div>
 <footer><div class="wrap"><span>Mythstage &nbsp; / &nbsp; Field guide</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
